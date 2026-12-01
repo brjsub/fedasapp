@@ -1,0 +1,29 @@
+{
+  "name": "fedasapp",
+  "version": "1.0.0",
+  "description": "Aplicacion para FEDAS",
+  "scripts": {
+    "sync": "cap sync android",
+    "build:android": "cap sync android && cd android && ./gradlew assembleDebug"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brjsub/fedasapp.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/brjsub/fedasapp/issues"
+  },
+  "homepage": "https://github.com/brjsub/fedasapp#readme",
+  "dependencies": {
+    "@capacitor/android": "7.6.11",
+    "@capacitor/core": "7.6.11"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "7.6.11"
+  },
+  "private": true
+}
