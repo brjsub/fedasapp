@@ -20,7 +20,20 @@ android {
             ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    // Clave fija para los APK de pruebas: así cada versión se instala encima de la anterior.
+    // shortcut: clave de depuración pública (repo público); para Google Play hará falta una clave de release secreta.
+    signingConfigs {
+        debug {
+            storeFile file("fedas-debug.keystore")
+            storePassword "android"
+            keyAlias "androiddebugkey"
+            keyPassword "android"
+        }
+    }
     buildTypes {
+        debug {
+            signingConfig signingConfigs.debug
+        }
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'

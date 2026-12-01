@@ -3,6 +3,21 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y [versionado semántico](https://semver.org/lang/es/):
 `MAYOR.MENOR.PARCHE` — PARCHE para correcciones, MENOR para funciones nuevas, MAYOR para cambios incompatibles.
 
+## [0.3.0] - 2026-12-01
+
+### Añadido
+- Opción «Recordar usuario y contraseña en este móvil»: tras un acceso correcto se guardan cifrados en el
+  almacén seguro de Android y las siguientes veces la app rellena la página oficial de Playoff y pulsa ACCEDER
+  (el reCAPTCHA de Playoff se ejecuta igual). Botón para olvidar los datos guardados.
+
+### Corregido
+- «La aplicación no se ha instalado debido a un conflicto con un paquete» al actualizar: los APK se firmaban con
+  una clave distinta en cada compilación. Ahora todas usan la misma clave. **Hay que desinstalar una vez la versión
+  anterior** (se pierde el logbook guardado en el móvil); a partir de esta, las actualizaciones se instalan encima.
+
+### Cambiado
+- Navegador integrado: `@capgo/inappbrowser` (permite rellenar el formulario de Playoff) en lugar de `@capacitor/inappbrowser`.
+
 ## [0.2.1] - 2026-12-01
 
 ### Corregido

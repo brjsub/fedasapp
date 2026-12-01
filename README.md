@@ -3,7 +3,8 @@
 Aplicación para federados de FEDAS: licencia digital, titulaciones, formación, logbook, seguro y pasos en caso de accidente.
 
 Los datos se leen de la plataforma de federados de Playoff (fedas.playoffinformatica.com). El federado inicia sesión
-en la página oficial de Playoff dentro de la app (con su reCAPTCHA); la app nunca ve ni guarda la contraseña.
+en la página oficial de Playoff dentro de la app (con su reCAPTCHA). Si marca «Recordar», la app guarda usuario y
+contraseña cifrados en el almacén seguro de Android y rellena ese mismo formulario las siguientes veces.
 No hay API oficial: la app usa las mismas peticiones que la web de Playoff, así que un cambio en esa web puede romperla.
 
 ## Estructura
@@ -27,7 +28,8 @@ Versiones publicadas: pestaña **Releases** del repositorio.
 Versión en desarrollo (cada push a `main`):
 
 En GitHub, pestaña **Actions** → última ejecución de "Android APK" → **Artifacts**.
-Es un APK de pruebas (debug): para instalarlo en el móvil hay que permitir la instalación de apps de origen desconocido.
+Es un APK de pruebas (debug), firmado siempre con la misma clave (`android/app/fedas-debug.keystore`) para que
+cada versión se instale encima de la anterior. Para instalarlo en el móvil hay que permitir la instalación de apps de origen desconocido.
 
 ## Desarrollo local
 
