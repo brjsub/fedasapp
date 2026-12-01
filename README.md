@@ -2,7 +2,9 @@
 
 Aplicación para federados de FEDAS: licencia digital, titulaciones, formación, logbook, seguro y pasos en caso de accidente.
 
-Prototipo con datos de ejemplo: todavía no está conectado a la base de datos de Playoff.
+Los datos se leen de la plataforma de federados de Playoff (fedas.playoffinformatica.com). El federado inicia sesión
+en la página oficial de Playoff dentro de la app (con su reCAPTCHA); la app nunca ve ni guarda la contraseña.
+No hay API oficial: la app usa las mismas peticiones que la web de Playoff, así que un cambio en esa web puede romperla.
 
 ## Estructura
 
@@ -10,9 +12,21 @@ Prototipo con datos de ejemplo: todavía no está conectado a la base de datos d
 - `android/`: proyecto Android generado con [Capacitor](https://capacitorjs.com).
 - `.github/workflows/android.yml`: genera el APK en cada push a `main`.
 
+## Versiones
+
+Se sigue [versionado semántico](https://semver.org/lang/es/) y los cambios se anotan en [CHANGELOG.md](CHANGELOG.md).
+Para publicar una versión:
+
+1. Cambia `version` en `package.json` (el APK toma de ahí versionName y versionCode).
+2. Añade su sección en `CHANGELOG.md`.
+3. Haz commit, crea la etiqueta `vX.Y.Z` y súbela: GitHub publica una Release con `fedas-app-vX.Y.Z.apk`.
+
 ## Descargar el APK
 
-En GitHub, pestaña **Actions** → última ejecución de "Android APK" → **Artifacts** → `fedas-app-debug`.
+Versiones publicadas: pestaña **Releases** del repositorio.
+Versión en desarrollo (cada push a `main`):
+
+En GitHub, pestaña **Actions** → última ejecución de "Android APK" → **Artifacts**.
 Es un APK de pruebas (debug): para instalarlo en el móvil hay que permitir la instalación de apps de origen desconocido.
 
 ## Desarrollo local

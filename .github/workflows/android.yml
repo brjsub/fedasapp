@@ -1,9 +1,15 @@
 name: Android APK
 
+# Push a main: APK de pruebas como artefacto.
+# Etiqueta vX.Y.Z: además crea una Release de GitHub con el APK adjunto.
 on:
   push:
     branches: [main]
+    tags: ['v*']
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -18,12 +24,37 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+
+      - name: Leer versión
+        id: v
+        run: echo "version=$(node -p 'require(`./package.json`).version')" >> "$GITHUB_OUTPUT"
+
+      - name: Comprobar que la etiqueta coincide con package.json
+        if: startsWith(github.ref, 'refs/tags/')
+        run: test "${GITHUB_REF_NAME}" = "v${{ steps.v.outputs.version }}" || { echo "La etiqueta ${GITHUB_REF_NAME} no coincide con package.json (${{ steps.v.outputs.version }})"; exit 1; }
+
       - run: npm ci
+      - run: sed -i "s/__APP_VERSION__/${{ steps.v.outputs.version }}/g" www/index.html
       - run: npx cap sync android
       - name: Build debug APK
         working-directory: android
         run: chmod +x gradlew && ./gradlew assembleDebug
+      - run: mv android/app/build/outputs/apk/debug/app-debug.apk fedas-app-v${{ steps.v.outputs.version }}.apk
+
       - uses: actions/upload-artifact@v4
         with:
-          name: fedas-app-debug
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: fedas-app-v${{ steps.v.outputs.version }}
+          path: fedas-app-v${{ steps.v.outputs.version }}.apk
+
+      - name: Notas de la versión (sección del CHANGELOG)
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          V: ${{ steps.v.outputs.version }}
+        run: awk -v v="## [$V]" 'index($0, v) == 1 {f=1; next} /^## \[/ {f=0} f' CHANGELOG.md > notes.md && cat notes.md
+
+      - name: Publicar Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: fedas-app-v${{ steps.v.outputs.version }}.apk
+          body_path: notes.md

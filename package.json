@@ -1,6 +1,6 @@
 {
   "name": "fedasapp",
-  "version": "1.0.0",
+  "version": "0.2.0",
   "description": "Aplicacion para FEDAS",
   "scripts": {
     "sync": "cap sync android",
@@ -20,7 +20,8 @@
   "homepage": "https://github.com/brjsub/fedasapp#readme",
   "dependencies": {
     "@capacitor/android": "7.6.11",
-    "@capacitor/core": "7.6.11"
+    "@capacitor/core": "7.6.11",
+    "@capacitor/inappbrowser": "2.5.5"
   },
   "devDependencies": {
     "@capacitor/cli": "7.6.11"
