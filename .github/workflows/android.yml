@@ -38,7 +38,13 @@ jobs:
       - run: npx cap sync android
       - name: Build debug APK
         working-directory: android
-        run: chmod +x gradlew && ./gradlew assembleDebug
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug 2>&1 | tee build.log
+          exit ${PIPESTATUS[0]}
+      - name: Mostrar el error de Gradle
+        if: failure()
+        run: grep -A12 "What went wrong" android/build.log | head -40 | sed "s/^/::error::/" || tail -40 android/build.log
       - run: mv android/app/build/outputs/apk/debug/app-debug.apk fedas-app-v${{ steps.v.outputs.version }}.apk
 
       - uses: actions/upload-artifact@v4
