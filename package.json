@@ -1,6 +1,6 @@
 {
   "name": "fedasapp",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Aplicacion para FEDAS",
   "scripts": {
     "sync": "cap sync android",
