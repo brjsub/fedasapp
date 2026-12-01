@@ -11,7 +11,7 @@ No hay API oficial: la app usa las mismas peticiones que la web de Playoff, así
 
 - `www/index.html`: la app completa (HTML, CSS y JS en un solo archivo).
 - `android/`: proyecto Android generado con [Capacitor](https://capacitorjs.com).
-- `.github/workflows/android.yml`: genera el APK en cada push a `main`.
+- `.github/workflows/android.yml`: genera el APK y la Release al subir una etiqueta `vX.Y.Z`.
 
 ## Versiones
 
@@ -25,9 +25,7 @@ Para publicar una versión:
 ## Descargar el APK
 
 Versiones publicadas: pestaña **Releases** del repositorio.
-Versión en desarrollo (cada push a `main`):
-
-En GitHub, pestaña **Actions** → última ejecución de "Android APK" → **Artifacts**.
+APK de pruebas sin publicar versión: pestaña **Actions** → "Android APK" → **Run workflow**; al terminar, en **Artifacts**.
 Es un APK de pruebas (debug), firmado siempre con la misma clave (`android/app/fedas-debug.keystore`) para que
 cada versión se instale encima de la anterior. Para instalarlo en el móvil hay que permitir la instalación de apps de origen desconocido.
 

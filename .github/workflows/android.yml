@@ -1,10 +1,9 @@
 name: Android APK
 
-# Push a main: APK de pruebas como artefacto.
-# Etiqueta vX.Y.Z: además crea una Release de GitHub con el APK adjunto.
+# Etiqueta vX.Y.Z: compila y crea una Release de GitHub con el APK adjunto.
+# «Run workflow» en Actions: APK de pruebas como artefacto, sin Release.
 on:
   push:
-    branches: [main]
     tags: ['v*']
   workflow_dispatch:
 
