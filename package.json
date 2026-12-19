@@ -1,7 +1,7 @@
 {
   "name": "fedasapp",
-  "version": "0.3.0",
-  "description": "Aplicacion para FEDAS",
+  "version": "0.4.0",
+  "description": "Aplicacion para federados de EHUIF",
   "scripts": {
     "sync": "cap sync android",
     "build:android": "cap sync android && cd android && ./gradlew assembleDebug"

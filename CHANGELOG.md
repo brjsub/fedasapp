@@ -3,6 +3,13 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y [versionado semántico](https://semver.org/lang/es/):
 `MAYOR.MENOR.PARCHE` — PARCHE para correcciones, MENOR para funciones nuevas, MAYOR para cambios incompatibles.
 
+## [0.4.0] - 2026-12-19
+
+### Cambiado
+- La app pasa a ser la de la Federación Vasca de Actividades Subacuáticas (EHUIF): logo, nombre, colores,
+  icono y pantalla de carga. El fondo son las olas del logo.
+- Se instala encima de la 0.3.0 y conserva el logbook y el acceso guardado.
+
 ## [0.3.0] - 2026-12-01
 
 ### Añadido

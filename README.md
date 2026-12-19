@@ -1,6 +1,6 @@
 # fedasapp
 
-Aplicación para federados de FEDAS: licencia digital, titulaciones, formación, logbook, seguro y pasos en caso de accidente.
+Aplicación para federados de la Federación Vasca de Actividades Subacuáticas (EHUIF): licencia digital, titulaciones, formación, logbook, seguro y pasos en caso de accidente.
 
 Los datos se leen de la plataforma de federados de Playoff (fedas.playoffinformatica.com). El federado inicia sesión
 en la página oficial de Playoff dentro de la app (con su reCAPTCHA). Si marca «Recordar», la app guarda usuario y
